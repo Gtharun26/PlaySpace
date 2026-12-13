@@ -53,7 +53,7 @@ PLAYSPACE is an all-in-one multiplayer social entertainment platform where users
 | **0.5** | System architecture design | `PASSED` | 0.4 |
 | **0.6** | Development standards and environment configuration | `PASSED` | 0.5 |
 | **0.7** | Database architecture and data ownership | `PASSED` | 0.5, 0.6 |
-| **0.8** | API and real-time communication contracts | `NOT STARTED` | 0.5, 0.6, 0.7 |
+| **0.8** | API and real-time communication contracts | `PASSED` | 0.5, 0.6, 0.7 |
 | **0.9** | Authentication and authorization boundaries | `NOT STARTED` | 0.5, 0.6, 0.7 |
 | **0.10** | Admin roles, permissions and responsibilities | `NOT STARTED` | 0.5, 0.9 |
 | **0.11** | Security and environment readiness | `NOT STARTED` | 0.6, 0.7, 0.9, 0.10 |
@@ -61,7 +61,7 @@ PLAYSPACE is an all-in-one multiplayer social entertainment platform where users
 
 ---
 
-## 4. Completed Tasks (0.1 – 0.7)
+## 4. Completed Tasks (0.1 – 0.8)
 
 - **Task 0.1 — Workspace verification (`PASSED`)**: Verified `D:\PLAYSPACE` and preserved `.git` configuration.
 - **Task 0.2 — Monorepo architecture (`PASSED`)**: Approved monorepo layout housing `apps/user_app`, `apps/admin_web`, `backend`, `database`, `infrastructure`, `docs`, and `scripts`.
@@ -70,10 +70,11 @@ PLAYSPACE is an all-in-one multiplayer social entertainment platform where users
 - **Task 0.5 — System architecture design (`PASSED`)**: Created `docs/architecture/system-architecture.md` covering all 14 architectural sections, Mermaid diagram, 6-role RBAC, Supabase security boundaries, LiveKit token/media separation, and audit-log safeguards.
 - **Task 0.6 — Development standards and environment configuration (`PASSED`)**: Created `docs/architecture/development-standards.md` covering coding standards, REST/WebSocket conventions, environment config, secrets handling, testing standards, and Git workflow.
 - **Task 0.7 — Database architecture and data ownership (`PASSED`)**: Created `database/documentation/schema-design.md` with a logical database design covering all 22 persistent entities, relationships, keys, constraints, indexes, module ownership, RLS boundaries, authentication linkage, moderation, retention, and concurrency. (SQL migrations, application implementation, and database testing are not yet completed.)
+- **Task 0.8 — API and real-time communication contracts (`PASSED`)**: Created `docs/architecture/api-realtime-contracts.md` defining `/api/v1` REST conventions (including `/api/v1/admin/*` reconciliation and full HTTP error mapping), WebSocket command/event contracts, DM and room contracts, server-authoritative game lifecycle, LiveKit token/media separation, and reliability/security controls. (Application implementation, DTOs, and runtime testing are not yet completed.)
 
 ---
 
-## 5. Remaining Phase 0 Tasks (0.8 – 0.12)
+## 5. Remaining Phase 0 Tasks (0.9 – 0.12)
 
 ### Task 0.7 — Database Architecture and Data Ownership (`PASSED`)
 - **Completion Note**: Logical database design completed in `database/documentation/schema-design.md`, covering all 22 persistent entities, relationships, keys, constraints, indexes, module ownership, RLS boundaries, authentication linkage, moderation, retention, and concurrency. SQL migrations, application implementation, and database testing remain pending for Phase 1.
@@ -107,7 +108,8 @@ PLAYSPACE is an all-in-one multiplayer social entertainment platform where users
 
 ---
 
-### Task 0.8 — API and Real-Time Communication Contracts
+### Task 0.8 — API and Real-Time Communication Contracts (`PASSED`)
+- **Completion Note**: API and real-time communication contracts completed in `docs/architecture/api-realtime-contracts.md`, reconciling `/api/v1/admin/*`, defining REST envelopes and HTTP `400`–`504` error mappings, WebSocket commands/events and multi-point authorization, DM/social/room/game/voice/notification contracts, and open Phase 1 implementation details. Application code, DTOs, and runtime tests remain pending for Phase 1.
 - **Objective**: Define the complete `/api/v1` REST endpoint catalog and WebSocket command/event contracts for User App, Admin Control Center, and NestJS Backend.
 - **Detailed Activities**:
   - Reconcile the `/admin/*` paths in `system-architecture.md` with the proposed `/api/v1/admin/*` API prefix in `development-standards.md`, and record the final decision explicitly in the API contract documentation.
