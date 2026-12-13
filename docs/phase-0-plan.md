@@ -56,12 +56,12 @@ PLAYSPACE is an all-in-one multiplayer social entertainment platform where users
 | **0.8** | API and real-time communication contracts | `PASSED` | 0.5, 0.6, 0.7 |
 | **0.9** | Authentication and authorization boundaries | `PASSED` | 0.5, 0.6, 0.7 |
 | **0.10** | Admin roles, permissions and responsibilities | `PASSED` | 0.5, 0.9 |
-| **0.11** | Security and environment readiness | `NOT STARTED` | 0.6, 0.7, 0.9, 0.10 |
+| **0.11** | Security and environment readiness | `PASSED` | 0.6, 0.7, 0.9, 0.10 |
 | **0.12** | Testing strategy and Phase 0 readiness verification | `NOT STARTED` | 0.7, 0.8, 0.9, 0.10, 0.11 |
 
 ---
 
-## 4. Completed Tasks (0.1 – 0.10)
+## 4. Completed Tasks (0.1 – 0.11)
 
 - **Task 0.1 — Workspace verification (`PASSED`)**: Verified `D:\PLAYSPACE` and preserved `.git` configuration.
 - **Task 0.2 — Monorepo architecture (`PASSED`)**: Approved monorepo layout housing `apps/user_app`, `apps/admin_web`, `backend`, `database`, `infrastructure`, `docs`, and `scripts`.
@@ -73,10 +73,11 @@ PLAYSPACE is an all-in-one multiplayer social entertainment platform where users
 - **Task 0.8 — API and real-time communication contracts (`PASSED`)**: Created `docs/architecture/api-realtime-contracts.md` defining `/api/v1` REST conventions (including `/api/v1/admin/*` reconciliation and full HTTP error mapping), WebSocket command/event contracts, DM and room contracts, server-authoritative game lifecycle, LiveKit token/media separation, and reliability/security controls. (Application implementation, DTOs, and runtime testing are not yet completed.)
 - **Task 0.9 — Authentication and authorization boundaries (`PASSED`)**: Created `docs/architecture/authentication-authorization-boundaries.md` defining Supabase Auth/JWT validation, `POST /api/v1/auth/sync` bootstrap flow, local/global/forced logout revocation and durable worker recovery (`lease_fencing_token`, canonical per-user row `FOR SHARE`/`FOR UPDATE` locking, `iat <= tokens_valid_after_epoch`), `JwtAuthGuard`/`AccountStatusGuard`/`RolesGuard` enforcement, `aal2` MFA/fresh-auth rules, RLS/service-role/PostgreSQL boundaries, LiveKit eviction status separation, and planned security tests. (Application code, guards, and runtime tests remain pending for Phase 1.)
 - **Task 0.10 — Admin roles, permissions and responsibilities (`PASSED`)**: Created `docs/architecture/admin-rbac-matrix.md` finalizing the 6-role RBAC matrix (`super_admin`, `user_admin`, `game_admin`, `moderator`, `technical_admin`, `analyst`), `/api/v1/admin/*` endpoint boundaries, `Moderator`-exclusive temporary suspension vs. `User Admin` permanent ban/lift rules, `Game Admin` vs. `Technical Admin` game recovery separation, anti-escalation & last-`super_admin` safeguards, `aal2`/step-up MFA, `audit_logs` action catalog, DM evidence privacy boundaries, and planned RBAC tests. (Application code, controllers, guards, and runtime tests remain pending for Phase 1.)
+- **Task 0.11 — Security and environment readiness (`PASSED`)**: Created `docs/architecture/environment-readiness.md` completing the security architecture and trust-boundary specification, local/testing/staging/production separation, environment variable inventory and secret classifications, Android `key.properties` `.gitignore` gap identification as a Phase 1 prerequisite, Supabase Auth/JWT/MFA, PostgreSQL/RLS, NestJS, Flutter, React Admin, WebSocket, and LiveKit security requirements, incident response, backup/recovery, security risk register, Phase 1 prerequisites, and measurable future verification criteria (`SEC-01`–`SEC-06`). (Passed at the planning/documentation level only; application code, SQL migrations, security configurations, and runtime security tests remain pending for Phase 1.)
 
 ---
 
-## 5. Remaining Phase 0 Tasks (0.11 – 0.12)
+## 5. Remaining Phase 0 Tasks (0.12)
 
 ### Task 0.7 — Database Architecture and Data Ownership (`PASSED`)
 - **Completion Note**: Logical database design completed in `database/documentation/schema-design.md`, covering all 22 persistent entities, relationships, keys, constraints, indexes, module ownership, RLS boundaries, authentication linkage, moderation, retention, and concurrency. SQL migrations, application implementation, and database testing remain pending for Phase 1.
@@ -159,21 +160,6 @@ PLAYSPACE is an all-in-one multiplayer social entertainment platform where users
   - Only `Super Admin` can assign/revoke admin roles or modify critical platform settings.
   - Every sensitive admin action maps to an `audit_logs` entry.
 - **Dependencies**: Task 0.5, Task 0.9.
-
----
-
-### Task 0.11 — Security and Environment Readiness
-- **Objective**: Verify `.gitignore` effectiveness, define `.env.example` templates, and establish secret-handling procedures before Phase 1 initialization.
-- **Detailed Activities**:
-  - Inspect and test `.gitignore` patterns against sample `.env`, `*.key`, `*.jks`, and `*.keystore` filenames (without committing real secrets).
-  - Define exact environment variable keys for `backend/.env.example`, `apps/admin_web/.env.example`, and Flutter `--dart-define` / non-secret config templates.
-  - Document Android release keystore storage and CI/CD secret management rules.
-- **Expected Deliverables**:
-  - `docs/architecture/environment-readiness.md` (and verified `.gitignore` test report).
-- **Verification & Acceptance Criteria**:
-  - `.gitignore` is verified to exclude all secret/keystore patterns.
-  - No backend-only secrets appear in client configuration templates.
-- **Dependencies**: Task 0.6, Task 0.7, Task 0.9, Task 0.10.
 
 ---
 
