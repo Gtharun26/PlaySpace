@@ -57,11 +57,13 @@ PLAYSPACE is an all-in-one multiplayer social entertainment platform where users
 | **0.9** | Authentication and authorization boundaries | `PASSED` | 0.5, 0.6, 0.7 |
 | **0.10** | Admin roles, permissions and responsibilities | `PASSED` | 0.5, 0.9 |
 | **0.11** | Security and environment readiness | `PASSED` | 0.6, 0.7, 0.9, 0.10 |
-| **0.12** | Testing strategy and Phase 0 readiness verification | `NOT STARTED` | 0.7, 0.8, 0.9, 0.10, 0.11 |
+| **0.12** | Testing strategy and Phase 0 readiness verification | `PASSED` | 0.7, 0.8, 0.9, 0.10, 0.11 |
 
 ---
 
-## 4. Completed Tasks (0.1 – 0.11)
+## 4. Completed Tasks (0.1 – 0.12)
+
+> **Overall Phase 0 Readiness Verdict:** `CONDITIONAL` — All Phase 0 planning/documentation tasks (0.1–0.12) are `PASSED`, while Phase 1 prerequisites (`P0-08`: Android `key.properties` `.gitignore` fix and unresolved implementation/tooling decisions) remain before coding begins.
 
 - **Task 0.1 — Workspace verification (`PASSED`)**: Verified `D:\PLAYSPACE` and preserved `.git` configuration.
 - **Task 0.2 — Monorepo architecture (`PASSED`)**: Approved monorepo layout housing `apps/user_app`, `apps/admin_web`, `backend`, `database`, `infrastructure`, `docs`, and `scripts`.
@@ -74,10 +76,11 @@ PLAYSPACE is an all-in-one multiplayer social entertainment platform where users
 - **Task 0.9 — Authentication and authorization boundaries (`PASSED`)**: Created `docs/architecture/authentication-authorization-boundaries.md` defining Supabase Auth/JWT validation, `POST /api/v1/auth/sync` bootstrap flow, local/global/forced logout revocation and durable worker recovery (`lease_fencing_token`, canonical per-user row `FOR SHARE`/`FOR UPDATE` locking, `iat <= tokens_valid_after_epoch`), `JwtAuthGuard`/`AccountStatusGuard`/`RolesGuard` enforcement, `aal2` MFA/fresh-auth rules, RLS/service-role/PostgreSQL boundaries, LiveKit eviction status separation, and planned security tests. (Application code, guards, and runtime tests remain pending for Phase 1.)
 - **Task 0.10 — Admin roles, permissions and responsibilities (`PASSED`)**: Created `docs/architecture/admin-rbac-matrix.md` finalizing the 6-role RBAC matrix (`super_admin`, `user_admin`, `game_admin`, `moderator`, `technical_admin`, `analyst`), `/api/v1/admin/*` endpoint boundaries, `Moderator`-exclusive temporary suspension vs. `User Admin` permanent ban/lift rules, `Game Admin` vs. `Technical Admin` game recovery separation, anti-escalation & last-`super_admin` safeguards, `aal2`/step-up MFA, `audit_logs` action catalog, DM evidence privacy boundaries, and planned RBAC tests. (Application code, controllers, guards, and runtime tests remain pending for Phase 1.)
 - **Task 0.11 — Security and environment readiness (`PASSED`)**: Created `docs/architecture/environment-readiness.md` completing the security architecture and trust-boundary specification, local/testing/staging/production separation, environment variable inventory and secret classifications, Android `key.properties` `.gitignore` gap identification as a Phase 1 prerequisite, Supabase Auth/JWT/MFA, PostgreSQL/RLS, NestJS, Flutter, React Admin, WebSocket, and LiveKit security requirements, incident response, backup/recovery, security risk register, Phase 1 prerequisites, and measurable future verification criteria (`SEC-01`–`SEC-06`). (Passed at the planning/documentation level only; application code, SQL migrations, security configurations, and runtime security tests remain pending for Phase 1.)
+- **Task 0.12 — Testing strategy and Phase 0 readiness verification (`PASSED`)**: Created `docs/testing/testing-strategy.md` documenting the testing strategy, test evidence requirements, risk register, measurable Phase 0 readiness checklist (`P0-07` `PASSED` at the planning/documentation level; `P0-08` `CONDITIONAL — Phase 1 prerequisites` covering the Android `key.properties` `.gitignore` fix and unresolved implementation/tooling decisions), and the `PASSED`/`CONDITIONAL`/`NOT PASSED` verdict framework. (Planning/documentation completion only: zero application tests have been executed, and no application code, SQL migrations, test suites, or CI/CD pipelines have been implemented.)
 
 ---
 
-## 5. Remaining Phase 0 Tasks (0.12)
+## 5. Remaining Phase 0 Tasks (None — Phase 0 Planning Complete)
 
 ### Task 0.7 — Database Architecture and Data Ownership (`PASSED`)
 - **Completion Note**: Logical database design completed in `database/documentation/schema-design.md`, covering all 22 persistent entities, relationships, keys, constraints, indexes, module ownership, RLS boundaries, authentication linkage, moderation, retention, and concurrency. SQL migrations, application implementation, and database testing remain pending for Phase 1.
@@ -163,7 +166,9 @@ PLAYSPACE is an all-in-one multiplayer social entertainment platform where users
 
 ---
 
-### Task 0.12 — Testing Strategy and Phase 0 Readiness Verification
+### Task 0.12 — Testing Strategy and Phase 0 Readiness Verification (`PASSED`)
+- **Completion Note**: Planning and documentation completed in `docs/testing/testing-strategy.md`, covering the testing strategy, test evidence requirements, risk register, measurable readiness checklist (`P0-07` `PASSED` at planning/documentation level; `P0-08` `CONDITIONAL — Phase 1 prerequisites` for the Android `key.properties` `.gitignore` fix and unresolved implementation/tooling decisions), and `PASSED`/`CONDITIONAL`/`NOT PASSED` verdict framework. Zero application tests have been executed, and no application code, SQL migrations, test suites, or CI/CD pipelines have been implemented.
+- **Overall Phase 0 Readiness Verdict**: `CONDITIONAL` (all Phase 0 planning tasks 0.1–0.12 are complete; Phase 1 prerequisites remain).
 - **Objective**: Define the concrete Phase 1 testing plan and perform a final Phase 0 gate review before initializing application codebases.
 - **Detailed Activities**:
   - Define test scope, tools, and pass criteria for unit, integration, widget, component, API/WebSocket, and E2E tests.
