@@ -55,13 +55,13 @@ PLAYSPACE is an all-in-one multiplayer social entertainment platform where users
 | **0.7** | Database architecture and data ownership | `PASSED` | 0.5, 0.6 |
 | **0.8** | API and real-time communication contracts | `PASSED` | 0.5, 0.6, 0.7 |
 | **0.9** | Authentication and authorization boundaries | `PASSED` | 0.5, 0.6, 0.7 |
-| **0.10** | Admin roles, permissions and responsibilities | `NOT STARTED` | 0.5, 0.9 |
+| **0.10** | Admin roles, permissions and responsibilities | `PASSED` | 0.5, 0.9 |
 | **0.11** | Security and environment readiness | `NOT STARTED` | 0.6, 0.7, 0.9, 0.10 |
 | **0.12** | Testing strategy and Phase 0 readiness verification | `NOT STARTED` | 0.7, 0.8, 0.9, 0.10, 0.11 |
 
 ---
 
-## 4. Completed Tasks (0.1 – 0.9)
+## 4. Completed Tasks (0.1 – 0.10)
 
 - **Task 0.1 — Workspace verification (`PASSED`)**: Verified `D:\PLAYSPACE` and preserved `.git` configuration.
 - **Task 0.2 — Monorepo architecture (`PASSED`)**: Approved monorepo layout housing `apps/user_app`, `apps/admin_web`, `backend`, `database`, `infrastructure`, `docs`, and `scripts`.
@@ -72,10 +72,11 @@ PLAYSPACE is an all-in-one multiplayer social entertainment platform where users
 - **Task 0.7 — Database architecture and data ownership (`PASSED`)**: Created `database/documentation/schema-design.md` with a logical database design covering all 22 persistent entities, relationships, keys, constraints, indexes, module ownership, RLS boundaries, authentication linkage, moderation, retention, and concurrency. (SQL migrations, application implementation, and database testing are not yet completed.)
 - **Task 0.8 — API and real-time communication contracts (`PASSED`)**: Created `docs/architecture/api-realtime-contracts.md` defining `/api/v1` REST conventions (including `/api/v1/admin/*` reconciliation and full HTTP error mapping), WebSocket command/event contracts, DM and room contracts, server-authoritative game lifecycle, LiveKit token/media separation, and reliability/security controls. (Application implementation, DTOs, and runtime testing are not yet completed.)
 - **Task 0.9 — Authentication and authorization boundaries (`PASSED`)**: Created `docs/architecture/authentication-authorization-boundaries.md` defining Supabase Auth/JWT validation, `POST /api/v1/auth/sync` bootstrap flow, local/global/forced logout revocation and durable worker recovery (`lease_fencing_token`, canonical per-user row `FOR SHARE`/`FOR UPDATE` locking, `iat <= tokens_valid_after_epoch`), `JwtAuthGuard`/`AccountStatusGuard`/`RolesGuard` enforcement, `aal2` MFA/fresh-auth rules, RLS/service-role/PostgreSQL boundaries, LiveKit eviction status separation, and planned security tests. (Application code, guards, and runtime tests remain pending for Phase 1.)
+- **Task 0.10 — Admin roles, permissions and responsibilities (`PASSED`)**: Created `docs/architecture/admin-rbac-matrix.md` finalizing the 6-role RBAC matrix (`super_admin`, `user_admin`, `game_admin`, `moderator`, `technical_admin`, `analyst`), `/api/v1/admin/*` endpoint boundaries, `Moderator`-exclusive temporary suspension vs. `User Admin` permanent ban/lift rules, `Game Admin` vs. `Technical Admin` game recovery separation, anti-escalation & last-`super_admin` safeguards, `aal2`/step-up MFA, `audit_logs` action catalog, DM evidence privacy boundaries, and planned RBAC tests. (Application code, controllers, guards, and runtime tests remain pending for Phase 1.)
 
 ---
 
-## 5. Remaining Phase 0 Tasks (0.10 – 0.12)
+## 5. Remaining Phase 0 Tasks (0.11 – 0.12)
 
 ### Task 0.7 — Database Architecture and Data Ownership (`PASSED`)
 - **Completion Note**: Logical database design completed in `database/documentation/schema-design.md`, covering all 22 persistent entities, relationships, keys, constraints, indexes, module ownership, RLS boundaries, authentication linkage, moderation, retention, and concurrency. SQL migrations, application implementation, and database testing remain pending for Phase 1.
@@ -144,7 +145,8 @@ PLAYSPACE is an all-in-one multiplayer social entertainment platform where users
 
 ---
 
-### Task 0.10 — Admin Roles, Permissions and Responsibilities
+### Task 0.10 — Admin Roles, Permissions and Responsibilities (`PASSED`)
+- **Completion Note**: Admin RBAC specification completed and accepted in `docs/architecture/admin-rbac-matrix.md`, defining the 6 administrative roles, `/api/v1/admin/*` endpoint boundaries, `Moderator`-exclusive temporary suspension vs. `User Admin` permanent ban/lift authority, `Game Admin` vs. `Technical Admin` game recovery separation, last-`super_admin` and anti-escalation safeguards, non-endpoint internal force-revocation separation, `aal2`/step-up MFA rules, `audit_logs` catalog, DM privacy boundaries, and planned RBAC tests. Application code, guards, and runtime tests remain pending for Phase 1.
 - **Objective**: Finalize the operational specification for the 6 administrative roles (`Super Admin`, `User Admin`, `Game Admin`, `Moderator`, `Technical Admin`, `Analyst`) and their workflows in `apps/admin_web`.
 - **Detailed Activities**:
   - Map each role to exact `/api/v1/admin/*` endpoints and UI capabilities.
