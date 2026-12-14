@@ -216,7 +216,7 @@ Even if avatar/media uploads are deferred or limited in early Phase 1, any uploa
 ### 18.1 Security Risk Register
 | Risk | Severity | Impact | Mitigation | Status |
 | :--- | :---: | :--- | :--- | :--- |
-| **`android/key.properties` missing from `.gitignore`** | High | Accidental commit of Android signing passwords/keystore path | Add `**/android/key.properties` to `.gitignore` before Android release setup | **Open (Action Required)** |
+| **`android/key.properties` missing from `.gitignore`** | High | Accidental commit of Android signing passwords/keystore path | `**/android/key.properties` added to `.gitignore` (line 101) and verified via `git check-ignore -v` | **Resolved** |
 | **Service-role key leaked to client** | Critical | Complete RLS bypass and full database compromise | Keep strictly in backend vault; CI secret scanning; code review checks | Mitigated by Design (Pending Implementation) |
 | **Unused LiveKit token after ban/suspension** | Medium | Banned user attempts voice join during short TTL window | Short TTL + `removeParticipant` + verify LiveKit webhook/admission in Phase 1 | Open Technical Detail |
 | **Web token XSS / CSRF exposure** | High | Admin or Web user session hijack | Memory-only access token / `HttpOnly` `SameSite` BFF + strict CSP | Open Technical Detail |
@@ -234,7 +234,7 @@ Even if avatar/media uploads are deferred or limited in early Phase 1, any uploa
 8. Startup env validation library (`zod` vs. `Joi`), `platform_settings` persistence, retention durations, and RPO/RTO backup targets.
 
 ### 18.3 Phase 1 Implementation Prerequisites
-1. Update `.gitignore` to exclude `**/android/key.properties` and verify with `git check-ignore`.
+1. ~~Update `.gitignore` to exclude `**/android/key.properties` and verify with `git check-ignore`~~ — **Resolved** (verified ignored via `.gitignore:101`).
 2. Resolve and approve pending technical/library choices (`development-standards.md` §15 and §18.2 above).
 3. Provision separate `development` and `staging` Supabase and LiveKit projects.
 4. Create `backend/.env.example`, `apps/admin_web/.env.example`, and Flutter `--dart-define` config template.
