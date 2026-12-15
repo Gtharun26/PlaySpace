@@ -1,0 +1,101 @@
+name: PLAYSPACE CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  secret-exclusion:
+    name: Secret Exclusion Check (SEC-01)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify secret patterns ignored and templates tracked
+        run: |
+          git check-ignore -q .env backend/.env apps/admin_web/.env apps/user_app/android/key.properties release.jks
+          if git check-ignore -q backend/.env.example apps/admin_web/.env.example; then
+            echo "ERROR: .env.example template must not be ignored by .gitignore"
+            exit 1
+          fi
+      - name: Verify no backend-only secret names leak into client bundles
+        run: |
+          if grep -rn "SUPABASE_SERVICE_ROLE_KEY\|LIVEKIT_API_SECRET" apps/; then
+            echo "ERROR: Backend-only secret identifier found in client apps/"
+            exit 1
+          fi
+
+  backend:
+    name: Backend (NestJS)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: playspace_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+      - run: npm run test:e2e
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:test@localhost:5432/playspace_test
+      - run: npm audit --omit=dev
+
+  admin-web:
+    name: Admin Control Center (React + Vite)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/admin_web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/admin_web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+      - run: npm audit
+
+  user-app:
+    name: User Application (Flutter + Flame)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/user_app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter pub outdated

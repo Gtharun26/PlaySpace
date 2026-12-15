@@ -1,7 +1,7 @@
 # PLAYSPACE Security and Environment Readiness (`environment-readiness.md`)
 
 > **Status:** Planned Security & Environment Readiness Specification (Phase 0, Task 0.11)
-> **Important:** PLAYSPACE is currently in **Phase 0 (Design & Planning)**. No application code, SQL migrations, `.env` files, or production infrastructure exist yet, and **the project is NOT production-ready**. All security controls below are marked accurately using:
+> **Scope:** This specification originated in Phase 0. Phase 1 implementation and verification evidence is recorded in the Phase 1 completion report. Production readiness requires separate verification. Security controls below are marked using:
 > - **[Approved]**: Established architectural or security decisions from Tasks 0.1–0.10.
 > - **[Recommended]**: Proposed operational, environment, or security controls for review.
 > - **[Open Technical Detail]**: Unresolved decisions or configurations requiring Phase 1 implementation/verification.

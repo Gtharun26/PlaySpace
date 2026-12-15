@@ -1,8 +1,8 @@
 # PLAYSPACE — Phase 0 Master Plan
 
-> **Status:** Active Planning Document (Phase 0)  
+> **Status:** Completed Planning Document (Phase 0)
 > **Workspace:** `D:\PLAYSPACE`  
-> **Note:** This master plan tracks Phase 0 (Foundation, Architecture, and Readiness) for PLAYSPACE. Tasks 0.1–0.6 have been completed and passed. Remaining tasks (0.7–0.12) are `NOT STARTED` and define the documentation, design, and verification work required before Phase 1 implementation begins. No application code, database migrations, or packages have been created.
+> **Note:** Tasks 0.1–0.12 are complete at the planning level. Phase 1 implementation and verification are tracked in project-status.md and the Phase 1 completion report.
 
 ---
 
@@ -185,9 +185,9 @@ PLAYSPACE is an all-in-one multiplayer social entertainment platform where users
 
 ---
 
-## 6. Decisions Still Requiring Approval
+## 6. Approved Development Decisions
 
-The following items from `docs/architecture/development-standards.md` (Section 15) remain **[Recommended]** and require explicit approval before Phase 1 implementation:
+The following decisions were approved by the Project Owner for Phase 1. See development-standards.md Section 15 for the recorded selections.
 
 1. **Flutter State Management**: Riverpod vs. Bloc (or alternative).
 2. **React Data Fetching & UI Libraries**: TanStack Query and UI component library for `apps/admin_web`.

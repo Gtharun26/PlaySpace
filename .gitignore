@@ -71,8 +71,6 @@ build/
 # Android / Gradle (Flutter)
 **/android/.gradle/
 **/android/captures/
-**/android/gradlew
-**/android/gradlew.bat
 **/android/local.properties
 **/android/**/GeneratedPluginRegistrant.java
 
@@ -99,3 +97,4 @@ temp/
 
 # Android signing credentials
 **/android/key.properties
+
