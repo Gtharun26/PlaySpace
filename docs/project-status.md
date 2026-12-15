@@ -57,3 +57,7 @@ Supabase database and Auth Admin checks passed on the owner laptop. Flutter anal
 ## GitHub CI verification
 
 Run 49593457627 passed all four jobs, including 34/34 backend E2E tests and the real PostgreSQL concurrency suite. The owner reported a successful Android debug APK build and live Supabase connectivity. Live end-user sign-in and physical-device verification remain pending. Phase 1 awaits Project Owner approval.
+
+## Physical Android verification — 2026-12-15
+
+Configured debug APK installed on iQOO Z10. Owner confirmed login, logout and re-login worked. Backend readiness reported PostgreSQL up; ADB showed the app running with no recent fatal exceptions or socket errors. Independent phone WebSocket handshake verification remains open. Phase 1 foundation checks passed; awaiting explicit owner approval for Phase 2. LiveKit media and 8–20 participant capacity remain for later phases.
