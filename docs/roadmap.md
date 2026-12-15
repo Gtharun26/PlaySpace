@@ -10,7 +10,7 @@
 | Phase | Title | Status | Gate / Approval State |
 | :--- | :--- | :---: | :--- |
 | **Phase 0** | Planning and Architecture | `COMPLETED` | Approved & committed (`21a1161`, synced on `main`) |
-| **Phase 1** | Foundation and Core Backend | `IMPLEMENTATION COMPLETE — AWAITING APPROVAL` | All Tasks 1.1–1.7 implemented & locally verified (`CONDITIONALLY PASSED` pending cloud provisioning & real-device checks); **waiting for ChatGPT review & Project Owner approval** |
+| **Phase 1** | Foundation and Core Backend | `PASSED — AWAITING OWNER APPROVAL` | Foundation verification complete; later-phase capacity and media testing remain scheduled. |
 | **Phase 2** | User and Social System | `NOT STARTED` | Blocked pending Phase 1 approval gate |
 | **Phase 3** | Rooms and Multiplayer Platform | `NOT STARTED` | Blocked pending Phase 2 completion & gate approval |
 | **Phase 4** | Games Platform | `NOT STARTED` | Blocked pending Phase 3 completion & gate approval |
