@@ -14,11 +14,18 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verify secret patterns ignored and templates tracked
         run: |
-          git check-ignore -q .env backend/.env apps/admin_web/.env apps/user_app/android/key.properties release.jks
-          if git check-ignore -q backend/.env.example apps/admin_web/.env.example; then
-            echo "ERROR: .env.example template must not be ignored by .gitignore"
-            exit 1
-          fi
+          for path in .env backend/.env apps/admin_web/.env apps/user_app/android/key.properties release.jks; do
+            if ! git check-ignore -q "$path"; then
+              echo "ERROR: $path must be ignored"
+              exit 1
+            fi
+          done
+          for path in backend/.env.example apps/admin_web/.env.example; do
+            if git check-ignore -q "$path"; then
+              echo "ERROR: $path must be available for tracking"
+              exit 1
+            fi
+          done
       - name: Verify no backend-only secret names leak into client bundles
         run: |
           if grep -rn "SUPABASE_SERVICE_ROLE_KEY\|LIVEKIT_API_SECRET" apps/; then
