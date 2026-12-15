@@ -214,3 +214,11 @@ GitHub Actions run 49593457627 passed all four jobs: secret exclusion, backend, 
 The owner reported a successful Android debug APK build and successful live Supabase database and Auth Admin checks. The live end-user sign-in and physical-device checks remain unverified. The 8–20 player load target remains unmeasured until the room and game systems are implemented.
 
 Phase 1 is ready for the Project Owner's approval with these limitations recorded. Phase 2 has not started.
+
+## Physical Android verification — 2026-12-15
+
+The owner built the configured debug APK and tested it on the connected iQOO Z10. The owner confirmed login displayed the lobby, logout returned to the login screen, and re-login worked. ADB confirmed installation, the foreground app and USB reverse forwarding. Backend readiness reported PostgreSQL up. Recent app logs showed no fatal exceptions or socket errors during the check.
+
+A dedicated test account also passed live Supabase password sign-in, backend profile sync and GET /users/me (HTTP 200). No credentials are recorded here. Socket connection establishment was not independently confirmed on the phone. The debug-only manifest permits cleartext for USB development; release transport restrictions remain unchanged.
+
+Phase 1 foundation verdict — PASSED for the implemented scope, pending owner approval to advance. LiveKit media and 8–20 participant load testing remain for the room and quality-assurance phases. Live browser integration and cloud-wide session revocation were not verified in this phone test. Phase 2 has not started.
